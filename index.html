@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supporto - Emilia RP</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+body { background:#0a0a12; color:white; }
+header { background: linear-gradient(90deg,#6a00ff,#b300ff); padding:20px; text-align:center; }
+header h1 { font-size:32px; letter-spacing:2px; }
+header p { opacity:0.8; margin-top:5px; }
+.nav { display:flex; justify-content:center; gap:10px; padding:15px; flex-wrap:wrap; }
+.nav button { background:#1e1e2e; color:white; border:1px solid #333; padding:12px 20px; border-radius:12px; cursor:pointer; font-weight:bold; }
+.nav button.active { background:#6a00ff; border-color:#6a00ff; }
+.container { max-width:800px; margin:0 auto; padding:20px; }
+.card { background:#151525; border-radius:18px; padding:22px; margin-bottom:18px; border:1px solid #2a2a45; }
+.card h2 { margin-bottom:10px; }
+input, select, textarea { width:100%; padding:13px; margin-top:8px; margin-bottom:12px; background:#0f0f1c; border:1px solid #333; border-radius:10px; color:white; outline:none; }
+.btn { width:100%; padding:14px; background:#6a00ff; border:none; border-radius:12px; color:white; font-weight:bold; font-size:16px; cursor:pointer; }
+.btn:hover { background:#7d1aff; }
+.ticket { background:#0f0f1c; border:1px solid #333; padding:15px; border-radius:12px; margin-top:12px; }
+.badge { display:inline-block; padding:4px 10px; border-radius:20px; font-size:12px; font-weight:bold; }
+.open { background:#ffaa00; color:black; }
+.closed { background:#00c853; color:white; }
+.hidden { display:none; }
+.faq-item { background:#0f0f1c; padding:14px; border-radius:10px; margin-top:10px; cursor:pointer; }
+.faq-item b { color:#b366ff; }
+footer { text-align:center; padding:20px; opacity:0.5; font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎫 EMILIA RP</h1>
+  <p>Centro Supporto Ufficiale • Ticket • Assistenza</p>
+</header>
+
+<div class="nav">
+  <button id="btn-home" class="active" onclick="show('home')">🏠 Home</button>
+  <button id="btn-new" onclick="show('new')">➕ Apri Ticket</button>
+  <button id="btn-list" onclick="show('list')">📋 I Miei Ticket</button>
+  <button id="btn-faq" onclick="show('faq')">❓ FAQ</button>
+</div>
+
+<div class="container">
+
+  <div id="home">
+    <div class="card">
+      <h2>Benvenuto nel Supporto Emilia RP</h2>
+      <p>Hai un problema? Un player ti disturba? Vuoi fare un Unban?<br><br>Apri un ticket e lo Staff ti risponderà il prima possibile.</p>
+      <br>
+      <button class="btn" onclick="show('new')">🎫 APRI UN TICKET ORA</button>
+    </div>
+    <div class="card">
+      <h2>📊 Stato Server</h2>
+      <p>🟢 <b>Server:</b> Emilia RP - Online</p>
+      <p>🔑 <b>Codice Server:</b> <code>sc1i0prx</code></p>
+      <p>👮 <b>Staff Online:</b> Controlla su Discord</p>
+    </div>
+  </div>
+
+  <div id="new" class="hidden">
+    <div class="card">
+      <h2>➕ Apri un Nuovo Ticket</h2>
+      <label>Nome in game / Discord</label>
+      <input id="nome" placeholder="Es: Zayan">
+      <label>ID Discord</label>
+      <input id="discordId" placeholder="Es: 1543324063987015765">
+      <label>Categoria</label>
+      <select id="cat">
+        <option>🆘 Supporto Generale</option>
+        <option>🚨 Segnalazione Player</option>
+        <option>🔓 Richiesta Unban</option>
+        <option>🐛 Bug / Problema Tecnico</option>
+        <option>💎 Donazioni / VIP</option>
+        <option>❓ Altro</option>
+      </select>
+      <label>Descrivi il problema</label>
+      <textarea id="desc" rows="5" placeholder="Spiega cosa è successo..."></textarea>
+      <button class="btn" onclick="creaTicket()">INVIA TICKET 🚀</button>
+      <p id="msg" style="margin-top:10px; color:#00ff88;"></p>
+    </div>
+  </div>
+
+  <div id="list" class="hidden">
+    <div class="card">
+      <h2>📋 I Tuoi Ticket</h2>
+      <p style="opacity:0.7; font-size:14px;">I ticket sono salvati in questo dispositivo. Lo Staff li vedrà anche su Discord.</p>
+      <div id="lista"></div>
+    </div>
+  </div>
+
+  <div id="faq" class="hidden">
+    <div class="card">
+      <h2>❓ Domande Frequenti</h2>
+      <div class="faq-item"><b>Come entro in Emilia RP?</b><br>Codice: sc1i0prx - Cerca Emilia RP su FiveM / Console.</div>
+      <div class="faq-item"><b>Quanto ci mette lo Staff a rispondere?</b><br>Di solito entro 24 ore. Non aprire più ticket uguali.</div>
+      <div class="faq-item"><b>Come faccio Unban?</b><br>Apri un ticket con categoria "Richiesta Unban" e spiega tutto.</div>
+      <div class="faq-item"><b>Dove trovo il Discord?</b><br>Chiedi in game o clicca il bottone Discord qui sotto.</div>
+    </div>
+    <button class="btn" onclick="window.open('https://discord.gg/emiliarp','_blank')">💬 VAI SU DISCORD</button>
+  </div>
+
+</div>
+
+<footer>© 2026 Emilia RP - Tutti i diritti riservati • Supporto Ufficiale</footer>
+
+<script>
+function show(id){
+  ['home','new','list','faq'].forEach(x=>{
+    document.getElementById(x).classList.add('hidden');
+    document.getElementById('btn-'+x).classList.remove('active');
+  });
+  document.getElementById(id).classList.remove('hidden');
+  const b = document.getElementById('btn-'+id);
+  if(b) b.classList.add('active');
+  if(id==='list') carica();
+}
+function creaTicket(){
+  const nome = document.getElementById('nome').value.trim();
+  const did = document.getElementById('discordId').value.trim();
+  const cat = document.getElementById('cat').value;
+  const desc = document.getElementById('desc').value.trim();
+  if(!nome || !desc){ alert('Compila nome e descrizione!'); return; }
+  const tickets = JSON.parse(localStorage.getItem('emilia_tickets')||'[]');
+  const id = 'EM-' + Math.floor(1000 + Math.random()*9000);
+  tickets.push({id, nome, did, cat, desc, data: new Date().toLocaleString('it-IT'), stato:'In Attesa'});
+  localStorage.setItem('emilia_tickets', JSON.stringify(tickets));
+  document.getElementById('msg').innerText = '✅ Ticket creato! ID: ' + id + ' - Lo Staff ti contatterà su Discord.';
+  document.getElementById('nome').value=''; document.getElementById('discordId').value=''; document.getElementById('desc').value='';
+}
+function carica(){
+  const tickets = JSON.parse(localStorage.getItem('emilia_tickets')||'[]');
+  const box = document.getElementById('lista');
+  if(tickets.length===0){ box.innerHTML='<p style="margin-top:10px;opacity:0.6;">Nessun ticket ancora.</p>'; return; }
+  box.innerHTML = tickets.map(t=>`<div class="ticket"><b>${t.id}</b> - ${t.cat}<br><span class="badge open">${t.stato}</span><br><br><b>${t.nome}</b> (${t.did||'N/D'})<br>${t.desc}<br><small>${t.data}</small></div>`).join('');
+}
+</script>
+</body>
+  </html>
